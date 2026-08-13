@@ -1,0 +1,12 @@
+main: xyz.rodeldev.miniboardgames.MBG
+name: MiniBoardGames
+version: 4.0.0
+description: Play your favorite board games!
+softdepend: [HolographicDisplays, Vault]
+author: rodel77
+api-version: '1.21'
+
+commands:
+  miniboardgames:
+    description: The main MBG command
+    aliases: [mbg, miniboard, boardgames, games]
