@@ -2,8 +2,8 @@
  * Decompiled with CFR 0.152.
  * 
  * Could not load the following classes:
- *  com.gmail.filoghost.holographicdisplays.api.Hologram
- *  com.gmail.filoghost.holographicdisplays.api.HologramsAPI
+ *  eu.decentsoftware.holograms.api.DHAPI
+ *  eu.decentsoftware.holograms.api.holograms.Hologram
  *  org.bukkit.Bukkit
  *  org.bukkit.ChatColor
  *  org.bukkit.Location
@@ -23,8 +23,8 @@
  */
 package xyz.rodeldev.miniboardgames.games;
 
-import com.gmail.filoghost.holographicdisplays.api.Hologram;
-import com.gmail.filoghost.holographicdisplays.api.HologramsAPI;
+import eu.decentsoftware.holograms.api.DHAPI;
+import eu.decentsoftware.holograms.api.holograms.Hologram;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -88,10 +88,10 @@ MBGGame {
             LinkedHashMap<String, Integer> linkedHashMap = new LinkedHashMap<String, Integer>();
             linkedHashMap.put("timesPlayed", 1);
             this.currentStats.put(player.getUniqueId(), linkedHashMap);
-            if (!MBG.getInstance().useHolographicDisplays) continue;
+            if (!MBG.getInstance().useDecentHolograms) continue;
             Location location = player.getLocation();
-            Hologram hologram = HologramsAPI.createHologram((Plugin)MBG.getInstance(), (Location)new Location(location.getWorld(), location.getX(), location.getY() + 3.0, location.getZ()));
-            hologram.appendTextLine(ChatColor.translateAlternateColorCodes((char)'&', (String)Helper.format(ConfigurationManager.getConfigNode("mbg.hologram", String.class), "{game}:" + this.getMinigameNameColor() + this.getStringNode("displayName", new String[0]))));
+            Hologram hologram = DHAPI.createHologram("mbg_inv_" + player.getUniqueId(), (Location)new Location(location.getWorld(), location.getX(), location.getY() + 3.0, location.getZ()));
+            DHAPI.addHologramLine((Hologram)hologram, ChatColor.translateAlternateColorCodes((char)'&', (String)Helper.format(ConfigurationManager.getConfigNode("mbg.hologram", String.class), "{game}:" + this.getMinigameNameColor() + this.getStringNode("displayName", new String[0]))));
             this.holograms.put(player.getUniqueId(), hologram);
         }
     }

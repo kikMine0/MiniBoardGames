@@ -2,8 +2,8 @@
  * Decompiled with CFR 0.152.
  * 
  * Could not load the following classes:
- *  com.gmail.filoghost.holographicdisplays.api.Hologram
- *  com.gmail.filoghost.holographicdisplays.api.HologramsAPI
+ *  eu.decentsoftware.holograms.api.DHAPI
+ *  eu.decentsoftware.holograms.api.holograms.Hologram
  *  org.bukkit.Bukkit
  *  org.bukkit.ChatColor
  *  org.bukkit.Location
@@ -26,8 +26,8 @@
  */
 package xyz.rodeldev.miniboardgames.games.map;
 
-import com.gmail.filoghost.holographicdisplays.api.Hologram;
-import com.gmail.filoghost.holographicdisplays.api.HologramsAPI;
+import eu.decentsoftware.holograms.api.DHAPI;
+import eu.decentsoftware.holograms.api.holograms.Hologram;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
@@ -131,10 +131,10 @@ MBGGame {
 
     public void initialize(MapView mapView) {
         this.lastTpsUpdate = System.currentTimeMillis();
-        if (MBG.getInstance().useHolographicDisplays && ConfigurationManager.getConfigNode("mbg.mapHolograms", Boolean.class).booleanValue()) {
+        if (MBG.getInstance().useDecentHolograms && ConfigurationManager.getConfigNode("mbg.mapHolograms", Boolean.class).booleanValue()) {
             Location location = this.player.getLocation();
-            Hologram hologram = HologramsAPI.createHologram((Plugin)MBG.getInstance(), (Location)new Location(location.getWorld(), location.getX(), location.getY() + 4.0, location.getZ()));
-            hologram.appendTextLine(ChatColor.translateAlternateColorCodes((char)'&', (String)Helper.format(ConfigurationManager.getConfigNode("mbg.hologram", String.class), "{game}:" + this.getMinigameNameColor() + this.getStringNode("displayName", new String[0]))));
+            Hologram hologram = DHAPI.createHologram("mbg_map_" + this.player.getUniqueId(), (Location)new Location(location.getWorld(), location.getX(), location.getY() + 4.0, location.getZ()));
+            DHAPI.addHologramLine((Hologram)hologram, ChatColor.translateAlternateColorCodes((char)'&', (String)Helper.format(ConfigurationManager.getConfigNode("mbg.hologram", String.class), "{game}:" + this.getMinigameNameColor() + this.getStringNode("displayName", new String[0]))));
             this.holograms.put(this.player.getUniqueId(), hologram);
         }
         if (ConfigurationManager.getConfigNode("playPlatform.enabled", Boolean.class).booleanValue()) {

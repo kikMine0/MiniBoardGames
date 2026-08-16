@@ -107,7 +107,7 @@ extends JavaPlugin {
     public static List<String> cfgunused = new ArrayList<String>();
     public static Economy econ = null;
     private static MBG instance;
-    public boolean useHolographicDisplays;
+    public boolean useDecentHolograms;
     boolean useVault;
     public static int mcRelease;
 
@@ -145,12 +145,12 @@ extends JavaPlugin {
 
     public void onEnable() {
         instance = this;
-        this.useHolographicDisplays = Bukkit.getPluginManager().getPlugin("HolographicDisplays") != null;
+        this.useDecentHolograms = Bukkit.getPluginManager().getPlugin("DecentHolograms") != null;
         this.useVault = Bukkit.getPluginManager().getPlugin("Vault") != null;
-        if (this.useHolographicDisplays) {
-            this.getLogger().info("Hooked with HolographicDisplays " + Bukkit.getPluginManager().getPlugin("HolographicDisplays").getDescription().getVersion() + "!");
+        if (this.useDecentHolograms) {
+            this.getLogger().info("Hooked with DecentHolograms " + Bukkit.getPluginManager().getPlugin("DecentHolograms").getDescription().getVersion() + "!");
         } else {
-            this.getLogger().info("Install HolographicDisplays to show a message in head when player play!");
+            this.getLogger().info("Install DecentHolograms to show a message in head when player play!");
         }
         if (!this.setupEconomy()) {
             this.getLogger().warning("Can't connect with vault, please install it for have more features!");

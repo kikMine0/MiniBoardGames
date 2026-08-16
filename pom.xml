@@ -77,11 +77,11 @@
             <version>1.7.1</version>
             <scope>provided</scope>
         </dependency>
-        <!--HolographicDisplays API-->
+        <!--DecentHolograms API-->
         <dependency>
-            <groupId>com.gmail.filoghost.holographicdisplays</groupId>
-            <artifactId>holographicdisplays-api</artifactId>
-            <version>2.4.9</version>
+            <groupId>com.github.decentsoftware-eu</groupId>
+            <artifactId>decentholograms</artifactId>
+            <version>2.10.1</version>
             <scope>provided</scope>
         </dependency>
         <!--json-simple (bundled in server but declare for compile)-->
