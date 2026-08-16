@@ -29,8 +29,10 @@ import xyz.rodeldev.miniboardgames.utils.Helper;
 
 public class ConfigurationManager {
     private HashMap<String, Object> nodes = new HashMap();
+    private HashMap<String, Object> messageNodes = new HashMap();
     private static HashMap<String, MBGConfiguration> gameConfigurations = new HashMap();
     public static MBGConfiguration mbgConfiguration;
+    public static MBGConfiguration messagesConfiguration;
 
     public void registerDefaultNodes() {
         this.nodes.clear();
@@ -186,6 +188,41 @@ public class ConfigurationManager {
         this.nodes.put("mbg.cards.rank.jack", "Jack");
     }
 
+    public void registerDefaultMessageNodes() {
+        this.messageNodes.clear();
+        this.messageNodes.put("menu.page.back", "&3Page {current}");
+        this.messageNodes.put("menu.page.next", "&3Page {current}");
+        this.messageNodes.put("menu.page.current", "&3Page {current}");
+        this.messageNodes.put("debug.profiler.header", "--- Profiler ---");
+        this.messageNodes.put("debug.profiler.line", "&6{name} &3Max: &6{max}ms&3 Avg: &6{avg}ms");
+        this.messageNodes.put("debug.menu.title", "&dDebug Inventory");
+        this.messageNodes.put("debug.cfgupdates.header", "Showing {count} Configuration Updates:");
+        this.messageNodes.put("debug.cfgunused.header", "Showing {count} Configuration Unused Nodes:");
+        this.messageNodes.put("debug.fallback.notfound", "Can't find fallback for {name}");
+        this.messageNodes.put("debug.playeronly", "&cYou must be player to use this!");
+        this.messageNodes.put("debug.icon.changed", "&aYou change {game} icon!");
+        this.messageNodes.put("debug.icon.noreload", "&6Changes has been applied you don't need reload!");
+        this.messageNodes.put("debug.game.notfound", "&cCan't find that game!");
+        this.messageNodes.put("debug.stats.type", "Type: mbg-{game}-(number)");
+        this.messageNodes.put("debug.help.banner", "banner (Get banner code [DEV])");
+        this.messageNodes.put("debug.help.menu", "menu (Show menu numbers [DEV])");
+        this.messageNodes.put("debug.help.colormodel", "colormodel (Get a map and see all colors and their ids [DEV])");
+        this.messageNodes.put("debug.help.cfgupdates", "cfgupdates (Check configuration updates [ADMIN])");
+        this.messageNodes.put("debug.help.icon", "icon (Set game icon [ADMIN])");
+        this.messageNodes.put("debug.help.prefix", "&c/mbg debug ");
+        this.messageNodes.put("debug.banner.invalid", "&cThis item isn't banner!");
+        this.messageNodes.put("debug.colormodel.pixel", "&cPixel: {index}");
+        this.messageNodes.put("command.reload.games", "Games reloaded!");
+        this.messageNodes.put("command.reload.config", "Configuration reloaded!");
+        this.messageNodes.put("command.reload.database", "DataBase reloaded!");
+        this.messageNodes.put("command.reload.reinit", "Games reinitialized!");
+        this.messageNodes.put("command.list.running", "(Running Games: {running}) ({total}) {games}");
+        this.messageNodes.put("command.reset.success", "&c{player} stats reset successfully in {game}");
+        this.messageNodes.put("command.playersonly", "&cCommand only for players");
+        this.messageNodes.put("command.version", "&cVersion {version}");
+        this.messageNodes.put("command.credit", "&6Created By rodel77");
+    }
+
     public static void splitConfiguration() {
         MBG mBG = MBG.getInstance();
         try {
@@ -253,6 +290,48 @@ public class ConfigurationManager {
         }
         catch (Exception exception) {
             exception.printStackTrace();
+        }
+    }
+
+    public void loadMessagesConfiguration() {
+        this.registerDefaultMessageNodes();
+        MBG mBG = MBG.getInstance();
+        try {
+            YamlConfiguration yamlConfiguration = new YamlConfiguration();
+            String path = mBG.getDataFolder() + "/messages.yml";
+            yamlConfiguration.load(path);
+            for (Map.Entry<String, Object> entry : this.messageNodes.entrySet()) {
+                if (yamlConfiguration.contains(entry.getKey())) continue;
+                yamlConfiguration.set(entry.getKey(), entry.getValue());
+                MBG.cfgupdates.add("Messages " + entry.getKey());
+            }
+            yamlConfiguration.save(path);
+            messagesConfiguration = new MBGConfiguration((FileConfiguration)yamlConfiguration);
+        }
+        catch (FileNotFoundException fileNotFoundException) {
+            try {
+                YamlConfiguration yamlConfiguration = new YamlConfiguration();
+                yamlConfiguration.save(mBG.getDataFolder() + "/messages.yml");
+                this.loadMessagesConfiguration();
+            }
+            catch (Exception exception) {
+                exception.printStackTrace();
+            }
+        }
+        catch (Exception exception) {
+            exception.printStackTrace();
+        }
+    }
+
+    public static <E> E getMessageNode(String string, Class<E> clazz) {
+        try {
+            E e = messagesConfiguration.getNode(string, clazz);
+            return (E)(clazz.equals(String.class) ? ChatColor.translateAlternateColorCodes((char)'&', (String)((String)e)) : e);
+        }
+        catch (Exception exception) {
+            MBG.getInstance().getLogger().warning("Error fetching message node: " + string);
+            exception.printStackTrace();
+            return null;
         }
     }
 

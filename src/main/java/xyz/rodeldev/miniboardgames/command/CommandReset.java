@@ -32,7 +32,7 @@ extends MBGCommand {
                 return true;
             }
             MBG.getDataBaseManager().query("DELETE FROM `" + mBGGame.getDBName() + "` WHERE `player` = '" + offlinePlayer.getUniqueId() + "'");
-            Messenger.sendMessage(this.sender, "&c" + offlinePlayer.getName() + " stats reseted succesfully in " + mBGGame.getDisplayName());
+            Messenger.sendMessage(this.sender, Helper.format(ConfigurationManager.getMessageNode("command.reset.success", String.class), "{player}:" + offlinePlayer.getName(), "{game}:" + mBGGame.getDisplayName()));
             return true;
         }
         return false;

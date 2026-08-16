@@ -18,7 +18,9 @@ import org.bukkit.map.MapCanvas;
 import org.bukkit.map.MapPalette;
 import org.bukkit.map.MapRenderer;
 import org.bukkit.map.MapView;
+import xyz.rodeldev.miniboardgames.configuration.ConfigurationManager;
 import xyz.rodeldev.miniboardgames.messages.ActionBar;
+import xyz.rodeldev.miniboardgames.utils.Helper;
 
 public class ColorModelDebugMap
 extends MapRenderer {
@@ -46,7 +48,7 @@ extends MapRenderer {
         mapCanvas.setPixel(n2, 42, (byte)0);
         mapCanvas.setPixel(n2, 44, (byte)0);
         mapCanvas.setPixel(n2, 46, (byte)0);
-        new ActionBar("&cPixel: " + n2).send(player);
+        new ActionBar(Helper.format(ConfigurationManager.getMessageNode("debug.colormodel.pixel", String.class), "{index}:" + n2)).send(player);
     }
 
     private static Color c(int n, int n2, int n3) {

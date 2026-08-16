@@ -276,7 +276,7 @@ public class Helper {
             clipboard.setContents(stringSelection, stringSelection);
             return string;
         }
-        return "&cThis item isn't banner!";
+        return ConfigurationManager.getMessageNode("debug.banner.invalid", String.class);
     }
 
     public static String arrayStringer(List<?> list) {

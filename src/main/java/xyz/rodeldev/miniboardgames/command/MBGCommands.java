@@ -127,7 +127,7 @@ TabCompleter {
                     mBGCommand2.subcommand = stringArray[0];
                     mBGCommand2.setSender(commandSender);
                     if (mBGCommand2.isPlayersOnly() && !(commandSender instanceof Player)) {
-                        Messenger.sendMessage(commandSender, "&cCommand only for playres");
+                        Messenger.sendMessage(commandSender, ConfigurationManager.getMessageNode("command.playersonly", String.class));
                         return true;
                     }
                     int n = mBGCommand2.onCommand(arrayList.toArray(new String[0])) ? 1 : 0;
@@ -148,8 +148,8 @@ TabCompleter {
 
     public boolean help(CommandSender commandSender, String string) {
         if (commandSender.hasPermission("miniboardgames.help")) {
-            Messenger.sendMessage(commandSender, "&cVersion " + MBG.getInstance().getDescription().getVersion());
-            Messenger.sendMessage(commandSender, "&6Created By rodel77");
+            Messenger.sendMessage(commandSender, Helper.format(ConfigurationManager.getMessageNode("command.version", String.class), "{version}:" + MBG.getInstance().getDescription().getVersion()));
+            Messenger.sendMessage(commandSender, ConfigurationManager.getMessageNode("command.credit", String.class));
             for (Map.Entry<String, MBGCommand> entry : this.commands.entrySet()) {
                 if (!entry.getValue().isAvailable() || !commandSender.hasPermission("miniboardgames." + entry.getValue().getPermission())) continue;
                 Messenger.sendMessage(commandSender, "&a/" + string + " " + entry.getKey() + " " + ConfigurationManager.getConfigNode("mbg.command." + entry.getValue().getConfigNode() + ".help", String.class));

@@ -23,6 +23,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import xyz.rodeldev.miniboardgames.configuration.ConfigurationManager;
 import xyz.rodeldev.miniboardgames.menulib.InventoryMenuManager;
 import xyz.rodeldev.miniboardgames.utils.Helper;
 import xyz.rodeldev.miniboardgames.utils.MaterialFallback;
@@ -75,15 +76,15 @@ public abstract class InventoryMenu {
     }
 
     public ItemStack getPageBackIcon() {
-        return Helper.createItem(Material.ARROW, 1, 0, "&3Page " + this.currentPage);
+        return Helper.createItem(Material.ARROW, 1, 0, Helper.format(ConfigurationManager.getMessageNode("menu.page.back", String.class), "{current}:" + this.currentPage));
     }
 
     public ItemStack getPageNextIcon() {
-        return Helper.createItem(Material.ARROW, 0, 1, "&3Page " + (this.currentPage + 2));
+        return Helper.createItem(Material.ARROW, 0, 1, Helper.format(ConfigurationManager.getMessageNode("menu.page.next", String.class), "{current}:" + (this.currentPage + 2)));
     }
 
     public ItemStack getCurrentPageIcon() {
-        return Helper.createItem(Material.EMERALD, 0, 1, "&3Page " + (this.currentPage + 1));
+        return Helper.createItem(Material.EMERALD, 0, 1, Helper.format(ConfigurationManager.getMessageNode("menu.page.current", String.class), "{current}:" + (this.currentPage + 1)));
     }
 
     public ItemStack getBlankIcon() {

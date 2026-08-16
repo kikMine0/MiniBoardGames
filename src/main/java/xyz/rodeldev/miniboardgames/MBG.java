@@ -190,6 +190,7 @@ extends JavaPlugin {
         this.mapRegister.loadGames();
         ConfigurationManager.splitConfiguration();
         this.configurationManager.loadMBGConfiguration();
+        this.configurationManager.loadMessagesConfiguration();
         this.configurationManager.loadGameConfiguration();
         this.commands = new MBGCommands();
         this.getCommand("miniboardgames").setExecutor((CommandExecutor)this.commands);
@@ -199,6 +200,7 @@ extends JavaPlugin {
         this.dataBaseManager = new DataBaseManager((CommandSender)Bukkit.getConsoleSender());
         this.DBString = this.dataBaseManager.getConfigurationNames();
         this.configurationManager.loadMBGConfiguration();
+        this.configurationManager.loadMessagesConfiguration();
         this.configurationManager.loadGameConfiguration();
         this.getLogger().info("(" + MBGApi.getLoadedGames().size() + ") " + MBGApi.getLoadedGames().stream().map(mBGGame -> mBGGame.getName()).collect(Collectors.joining(", ")));
         this.getServer().getPluginManager().registerEvents((Listener)new GameListener(), (Plugin)this);

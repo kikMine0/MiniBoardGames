@@ -42,33 +42,33 @@ extends MBGCommand {
     public boolean onCommand(String[] stringArray) {
         if (stringArray.length == 1) {
             if (stringArray[0].equalsIgnoreCase("profile")) {
-                Messenger.sendMessage(this.sender, "--- Profiler ---");
+                Messenger.sendMessage(this.sender, ConfigurationManager.getMessageNode("debug.profiler.header", String.class));
                 for (Map.Entry<String, PerformanceInfo> entry : GameProfiler.profiles.entrySet()) {
-                    Messenger.sendMessage(this.sender, String.format("&6%s &3Max: &6%dms&3 Avg: &6%fms", entry.getKey(), entry.getValue().getMax(), entry.getValue().getAverage()));
+                    Messenger.sendMessage(this.sender, Helper.format(ConfigurationManager.getMessageNode("debug.profiler.line", String.class), "{name}:" + entry.getKey(), "{max}:" + entry.getValue().getMax(), "{avg}:" + entry.getValue().getAverage()));
                 }
-                Messenger.sendMessage(this.sender, "--- Profiler ---");
+                Messenger.sendMessage(this.sender, ConfigurationManager.getMessageNode("debug.profiler.header", String.class));
             } else if (stringArray[0].equalsIgnoreCase("banner") && this.sender instanceof Player) {
                 Messenger.sendMessage(this.sender, Helper.getDebugBanner(this.player.getInventory().getItemInMainHand()));
             } else if (stringArray[0].equalsIgnoreCase("menu") && this.sender instanceof Player) {
-                Inventory inventory = Bukkit.createInventory(null, (int)54, (String)(ChatColor.LIGHT_PURPLE + "Debug Inventory"));
+                Inventory inventory = Bukkit.createInventory(null, (int)54, (String)ChatColor.translateAlternateColorCodes((char)'&', (String)ConfigurationManager.getMessageNode("debug.menu.title", String.class)));
                 for (int i = 0; i < inventory.getSize(); ++i) {
                     inventory.setItem(i, Helper.createItem(Material.STONE, 0, i, "&6" + i));
                 }
                 this.player.openInventory(inventory);
             } else if (stringArray[0].equalsIgnoreCase("cfgupdates")) {
-                Messenger.sendMessage(this.sender, "Showing " + MBG.cfgupdates.size() + " Configuration Updates:");
+                Messenger.sendMessage(this.sender, Helper.format(ConfigurationManager.getMessageNode("debug.cfgupdates.header", String.class), "{count}:" + MBG.cfgupdates.size()));
                 Messenger.sendMessage(this.sender, Helper.arrayStringer(MBG.cfgupdates));
             } else if (stringArray[0].equalsIgnoreCase("cfgunused")) {
-                Messenger.sendMessage(this.sender, "Showing " + MBG.cfgunused.size() + " Configuration Unused Nodes:");
+                Messenger.sendMessage(this.sender, Helper.format(ConfigurationManager.getMessageNode("debug.cfgunused.header", String.class), "{count}:" + MBG.cfgunused.size()));
                 Messenger.sendMessage(this.sender, Helper.arrayStringer(MBG.cfgunused));
             } else if (stringArray[0].equalsIgnoreCase("checkcomp")) {
                 for (MaterialFallback materialFallback : MaterialFallback.values()) {
                     if (materialFallback.material() != null) continue;
-                    Messenger.sendMessage(this.sender, "Can't find fallback for " + materialFallback.name());
+                    Messenger.sendMessage(this.sender, Helper.format(ConfigurationManager.getMessageNode("debug.fallback.notfound", String.class), "{name}:" + materialFallback.name()));
                 }
             } else if (stringArray[0].equalsIgnoreCase("colormodel")) {
                 if (!(this.sender instanceof Player)) {
-                    Messenger.sendMessage(this.sender, "&cYou must be player to uses this!");
+                    Messenger.sendMessage(this.sender, ConfigurationManager.getMessageNode("debug.playeronly", String.class));
                     return true;
                 }
                 MapView mapView = Bukkit.createMap((World)this.player.getWorld());
@@ -86,19 +86,19 @@ extends MBGCommand {
             }
         } else if (stringArray.length == 2 && stringArray[0].equalsIgnoreCase("icon")) {
             if (!(this.sender instanceof Player)) {
-                Messenger.sendMessage(this.sender, "&cYou must be player to use this!");
+                Messenger.sendMessage(this.sender, ConfigurationManager.getMessageNode("debug.playeronly", String.class));
                 return true;
             }
             if (Helper.findGameFromDisplay(stringArray[1]) != null) {
                 ConfigurationManager.setGameNode(Helper.findGameFromDisplay(stringArray[1]).getProgramName(), "selectIcon", this.player.getInventory().getItemInMainHand());
-                Messenger.sendMessage(this.sender, "&aYou change " + stringArray[1] + " icon!");
-                Messenger.sendMessage(this.sender, "&6Changes has been aplied you don't need reload!");
+                Messenger.sendMessage(this.sender, Helper.format(ConfigurationManager.getMessageNode("debug.icon.changed", String.class), "{game}:" + stringArray[1]));
+                Messenger.sendMessage(this.sender, ConfigurationManager.getMessageNode("debug.icon.noreload", String.class));
             } else {
-                Messenger.sendMessage(this.sender, "&cCan't find that game!");
+                Messenger.sendMessage(this.sender, ConfigurationManager.getMessageNode("debug.game.notfound", String.class));
             }
         } else if (stringArray.length == 2 && stringArray[0].equalsIgnoreCase("stats")) {
             MBGGame mBGGame = Helper.findGameFromDisplay(stringArray[1]);
-            Messenger.sendMessage(this.sender, "Type: mbg-" + mBGGame.getShortName() + "-(number)");
+            Messenger.sendMessage(this.sender, Helper.format(ConfigurationManager.getMessageNode("debug.stats.type", String.class), "{game}:" + mBGGame.getShortName()));
             List<String> list = MBG.gamesNodes.get(mBGGame.getShortName());
             MBG.getInstance().getLogger().info(String.valueOf(list.size()));
             for (int i = 0; i < list.size(); ++i) {
@@ -113,8 +113,13 @@ extends MBGCommand {
     @Override
     public void help() {
         String[] stringArray;
-        for (String string : stringArray = new String[]{"banner (Get banner code [DEV])", "menu (Show menu numbers [DEV])", "colormodel (Get a map and see all colors and their ids [DEV])", "cfgupdates (Check configuration updates [ADMIN])", "icon (Set game icon [ADMIN])"}) {
-            Messenger.sendMessage(this.sender, "&c/mbg debug " + string.replace("[", "[Best use for ").replace("(", "&6("));
+        for (String string : stringArray = new String[]{
+                ConfigurationManager.getMessageNode("debug.help.banner", String.class),
+                ConfigurationManager.getMessageNode("debug.help.menu", String.class),
+                ConfigurationManager.getMessageNode("debug.help.colormodel", String.class),
+                ConfigurationManager.getMessageNode("debug.help.cfgupdates", String.class),
+                ConfigurationManager.getMessageNode("debug.help.icon", String.class)}) {
+            Messenger.sendMessage(this.sender, ConfigurationManager.getMessageNode("debug.help.prefix", String.class) + string.replace("[", "[Best use for ").replace("(", "&6("));
         }
     }
 
